@@ -1,0 +1,34 @@
+# dependencies
+node_modules
+
+# build output
+dist
+build
+
+# environment variables (keep .env.example)
+.env
+.env.local
+.env.*.local
+
+# logs
+logs
+*.log
+npm-debug.log*
+
+# testing
+coverage
+
+# TypeScript
+*.tsbuildinfo
+
+# uploads and local data (add later if you use them)
+uploads
+*.sqlite
+*.db
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea
+.vscode/*
+!.vscode/extensions.json
