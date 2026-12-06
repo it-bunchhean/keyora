@@ -1,15 +1,14 @@
-import app from "./app";
 import "dotenv/config";
-import { connectDatabase} from "./config/database";
-
-const PORT = process.env.PORT || 5000
+import app from "./app";
+import { connectDatabase } from "./config/database";
+import appConfig from "./config/app.config";
 
 const startServer = async (): Promise<void> => {
     try {
         await connectDatabase();
 
-        app.listen(PORT, () => {
-            console.log(`Server running on http://localhost:${PORT}`)
+        app.listen(appConfig.port, appConfig.host, () => {
+            console.log(`Server running on http://${appConfig.host}:${appConfig.port}`)
         });
     } catch (error) {
         console.log("Failed to start server:", error);

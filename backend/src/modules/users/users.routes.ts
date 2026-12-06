@@ -1,11 +1,20 @@
-import { Router } from "express";
-import * as userController from "./users.controller";
+import BaseRouter, { RouteConfig } from "../../routes/router";
+import AuthMiddleware from "../../middleware/auth.middleware";
+import UserController from "./users.controller";
 
-const router = Router();
+class UserRoutes extends BaseRouter {
+    protected routes(): RouteConfig[] {
+        return [
+            {
+                method: "get",
+                path: "/info", 
+                middlewares: [
+                    AuthMiddleware.authenticateUser
+                ],
+                handler: UserController.getUser
+            },
+        ]
+    }
+}
 
-router.post("/", userController.register);
-router.get("/", userController.getUsers);
-
-router.get("/:id", userController.getUser);
-
-export default router;
+export default new UserRoutes().router;
